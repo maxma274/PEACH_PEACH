@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>คลังความรู้มิเตอร์ไฟฟ้า & การละเมิดการใช้ไฟฟ้า (กฟภ.)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <span class="brand-badge">กฟภ.</span>
+        <div>
+          <h1 id="site-title">คลังความรู้มิเตอร์ & การละเมิดการใช้ไฟฟ้า</h1>
+          <p id="site-subtitle" class="subtitle"></p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <div class="search-wrap">
+          <input
+            type="search"
+            id="search-input"
+            placeholder="ค้นหาหัวข้อ เช่น ซีล, 1P2W, ต่อตรง, ค่าเสียหาย..."
+            aria-label="ค้นหาความรู้"
+          />
+          <button id="clear-search" class="clear-btn" title="ล้างคำค้นหา" hidden>✕</button>
+        </div>
+        <button id="admin-toggle-btn" class="admin-btn" type="button">⚙️ Admin อัปโหลดรูป</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="notice-banner" role="note">
+    <span class="notice-icon">ℹ️</span>
+    <span id="site-notice"></span>
+  </div>
+
+  <div class="layout">
+    <aside class="sidebar" aria-label="หมวดหมู่เนื้อหา">
+      <nav id="sidebar-nav" class="nav-list"></nav>
+      <div class="sidebar-footer">
+        <p class="tip-title">โครงสร้างไฟล์</p>
+        <p class="tip-text">แก้ไขหรือเพิ่มเนื้อหาได้ที่ <code>data.js</code> โดยไม่ต้องแก้โค้ดส่วนแสดงผล</p>
+      </div>
+    </aside>
+
+    <main id="main-content" class="content">
+      <!-- เนื้อหาจะถูกสร้างจาก data.js ผ่าน app.js -->
+    </main>
+  </div>
+
+  <footer class="footer">
+    <p>ต้นแบบโครงสร้างเว็บความรู้ด้านมิเตอร์ไฟฟ้าและการละเมิดการใช้ไฟฟ้า (ตามกรอบระเบียบ กฟภ.)</p>
+  </footer>
+
+  <div id="lightbox" class="lightbox" hidden role="dialog" aria-modal="true" aria-label="ดูภาพขยาย">
+    <div class="lightbox-backdrop"></div>
+    <div class="lightbox-content">
+      <button id="lightbox-close" class="lightbox-close" aria-label="ปิดภาพ">✕</button>
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption" class="lightbox-caption"></p>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="storage.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
